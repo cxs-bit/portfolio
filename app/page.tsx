@@ -1,65 +1,91 @@
-import Image from "next/image";
+"use client";
+
+import { VStack, Heading, Text, Button, HStack, Box } from "@chakra-ui/react";
+import NextLink from "next/link";
+import Layout from "@/components/Layout";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <Layout>
+      <VStack
+        gap="12"
+        align="start"
+        justify="center"
+        minH="calc(100vh - 200px)"
+      >
+        {/* Hero Section */}
+        <VStack gap="6" align="start" maxW="2xl">
+          <Heading
+            size="3xl"
+            fontWeight="700"
+            lineHeight="1.2"
+            letterSpacing="-0.02em"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Hi, I&apos;m Carl.
+          </Heading>
+
+          <Text fontSize="xl" color="fg.muted" lineHeight="1.6" maxW="xl">
+            A full-stack developer crafting minimal, purposeful digital
+            experiences. I focus on clean code, intuitive design, and solving
+            meaningful problems.
+          </Text>
+
+          {/* CTA Buttons */}
+          <HStack gap="4" pt="4">
+            <Button asChild size="lg" fontWeight="600" borderRadius="md">
+              <NextLink href="/projects">View My Work</NextLink>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              fontWeight="600"
+              borderRadius="md"
+            >
+              <NextLink href="/about">Learn More</NextLink>
+            </Button>
+          </HStack>
+        </VStack>
+
+        {/* Divider */}
+        <Box w="full" h="1px" bg="border" />
+
+        {/* Quick Links */}
+        <VStack gap="2" align="start">
+          <Text
+            fontSize="sm"
+            color="fg.muted"
+            fontWeight="600"
+            textTransform="uppercase"
+            letterSpacing="0.05em"
           >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            Featured
+          </Text>
+          <HStack gap="4" wrap="wrap">
+            <Text
+              fontSize="md"
+              _hover={{ textDecoration: "underline" }}
+              cursor="pointer"
+            >
+              Latest Projects
+            </Text>
+            <Text
+              fontSize="md"
+              _hover={{ textDecoration: "underline" }}
+              cursor="pointer"
+            >
+              Blog Posts
+            </Text>
+            <Text
+              fontSize="md"
+              _hover={{ textDecoration: "underline" }}
+              cursor="pointer"
+            >
+              Tech Stack
+            </Text>
+          </HStack>
+        </VStack>
+      </VStack>
+    </Layout>
   );
 }
